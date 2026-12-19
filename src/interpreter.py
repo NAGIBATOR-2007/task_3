@@ -29,6 +29,7 @@ MEMORY_SIZE = 1024
 REGISTERS_COUNT = 32
 DEFAULT_VAL = 0
 RANGE_SEP = ":"
+RANGE_PARTS_COUNT = 2
 STEP_ONE = 1
 
 def decode_load_const(word: int) -> dict[str, int]:
@@ -123,7 +124,7 @@ def run_vm(instructions: list[dict[str, int]]) -> list[int]:
 
 def parse_range(range_str: str) -> tuple[int, int]:
     parts = range_str.split(RANGE_SEP)
-    if len(parts) != 2:
+    if len(parts) != RANGE_PARTS_COUNT:
         raise ValueError(f"Некорректный диапазон: {range_str}")
     return int(parts[0]), int(parts[1])
 
